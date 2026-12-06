@@ -1,0 +1,48 @@
+name: Деплой в Яндекс Облако
+
+# main -> боевой сайт (корень бакета)
+# feature/** и bugfix/** -> тестовая копия в папке preview/<ветка>/
+on:
+  push:
+    branches: ['main', 'feature/**', 'bugfix/**']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.YC_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.YC_SECRET }}
+      AWS_DEFAULT_REGION: ru-central1
+      BUCKET: ${{ secrets.YC_BUCKET }}
+      ENDPOINT: https://storage.yandexcloud.net
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Куда заливать
+        run: |
+          if [ "${GITHUB_REF_NAME}" = "main" ]; then
+            echo "PREFIX=" >> "$GITHUB_ENV"
+            echo "EXTRA=--exclude preview/*" >> "$GITHUB_ENV"
+          else
+            SLUG=$(echo "${GITHUB_REF_NAME}" | tr '/' '-' | tr -cd 'A-Za-z0-9._-')
+            echo "PREFIX=preview/${SLUG}/" >> "$GITHUB_ENV"
+            echo "EXTRA=" >> "$GITHUB_ENV"
+          fi
+
+      - name: Заливка файлов
+        run: |
+          aws s3 sync . "s3://${BUCKET}/${PREFIX}" \
+            --endpoint-url "$ENDPOINT" --delete \
+            --exclude ".git/*" --exclude ".github/*" --exclude "*.md" \
+            --cache-control "public, max-age=60" $EXTRA
+
+      - name: Адрес
+        run: |
+          URL="https://${BUCKET}.website.yandexcloud.net/${PREFIX}"
+          echo "Готово: $URL"
+          echo "### Сайт обновлён: $URL" >> "$GITHUB_STEP_SUMMARY"
