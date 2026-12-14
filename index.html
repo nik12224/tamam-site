@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3N+zOO8cgHJiAd0LyQtZUaf2sHVrP7yX1U1FubKesCg=' 'sha256-10nIeZTB1E97oigoDhZn3BNN5VIyxTgmvA9nRYgxr0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; frame-src 'none'; connect-src 'self' https://tamam-site.tamam.workers.dev; object-src 'none'; base-uri 'none'; form-action 'self' https://wa.me https://api.whatsapp.com https://t.me">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3N+zOO8cgHJiAd0LyQtZUaf2sHVrP7yX1U1FubKesCg=' 'sha256-hzKpudChBmsPR8iWQT8RClKIbFdsYZ5J6z5vseu9zDk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; frame-src 'none'; connect-src 'self' https://tamam-site.tamam.workers.dev; object-src 'none'; base-uri 'none'; form-action 'self' https://wa.me https://api.whatsapp.com https://t.me">
 <title>Tamam: сайты, калькуляторы и ИИ-боты для бизнеса | Заур Керимов</title>
 <meta name="description" content="Сайты, калькуляторы цены и ИИ-боты для малого бизнеса, мастеров и учебных центров. Бот отвечает за 5 секунд и передаёт готовую заявку в Telegram или WhatsApp. Баку и РФ онлайн.">
 <meta name="theme-color" content="#08162B">
@@ -61,30 +61,30 @@
     color-scheme:dark;
   }
   html[data-theme="light"]{
-    --bg:#DFE7F2;
-    --card:rgba(248,250,253,0.80);
-    --card-2:rgba(232,239,248,0.86);
-    --card-solid:#F5F8FC;
-    --ink:#081830;
-    --muted:#2F425C;
-    --dim:#465B76;
-    --line:rgba(11,30,58,0.14);
-    --line-strong:rgba(11,30,58,0.24);
-    --cta:#0B7A86;
+    --bg:#F4F2EE;
+    --card:rgba(255,255,255,0.90);
+    --card-2:rgba(243,246,250,0.94);
+    --card-solid:#FFFFFF;
+    --ink:#0B1E3A;
+    --muted:#3A4B63;
+    --dim:#53657E;
+    --line:rgba(11,30,58,0.11);
+    --line-strong:rgba(11,30,58,0.22);
+    --cta:#0A7E8A;
     --cta-ink:#FFFFFF;
-    --cta-hover:#096570;
+    --cta-hover:#086872;
     --brand-mark:#14B8C4;
     --logo-ink:#0B1E3A;
     --chip-on-bg:#0B1E3A;
     --chip-on-ink:#FFFFFF;
-    --bot-bubble:#0B1E3A;
+    --bot-bubble:#0E2A4D;
     --bad-bg:#FDECEC;
     --bad-ink:#9E1F1F;
     --ok-bg:#E5F4EC;
     --ok-ink:#0C5E36;
     --err-ink:#B42318;
     --track-bg:#C9D5E4;
-    --grid-line:rgba(11,30,58,0.055);
+    --grid-line:rgba(11,30,58,0.04);
     color-scheme:light;
   }
   ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
@@ -124,9 +124,16 @@
     content:"";position:absolute;inset:0;
     background:linear-gradient(180deg, rgba(8,22,43,0.34) 0%, rgba(8,22,43,0.50) 55%, rgba(8,22,43,0.66) 100%);
   }
-  html[data-theme="light"] .page-bg{filter:brightness(1.32) saturate(0.95) contrast(1.04)}
+  html[data-theme="light"] .page-bg{
+    background:url('img/bg-workspace-light.jpg') center center / cover no-repeat;
+    filter:brightness(1.03) saturate(0.96);
+  }
   html[data-theme="light"] .page-bg::after{
-    background:linear-gradient(180deg, rgba(223,231,242,0.52) 0%, rgba(223,231,242,0.62) 55%, rgba(223,231,242,0.72) 100%);
+    background:linear-gradient(180deg, rgba(248,246,242,0.32) 0%, rgba(246,244,240,0.44) 55%, rgba(244,242,238,0.58) 100%);
+  }
+  html[data-theme="light"] header{
+    background:rgba(248,246,242,0.95);
+    border-bottom-color:rgba(11,30,58,0.10);
   }
   html[data-theme="light"] .card,
   html[data-theme="light"] .bot-card,
@@ -139,12 +146,34 @@
   html[data-theme="light"] .form-card,
   html[data-theme="light"] .razbor-strip,
   html[data-theme="light"] .qa,
-  html[data-theme="light"] .tg-band{
-    box-shadow:0 14px 34px -20px rgba(11,30,58,0.22);
+  html[data-theme="light"] .tg-band,
+  html[data-theme="light"] .entry-bar{
+    box-shadow:0 1px 2px rgba(11,30,58,0.06), 0 18px 40px -24px rgba(11,30,58,0.22);
+  }
+  html[data-theme="light"] .hero-main,
+  html[data-theme="light"] .plan-card.main{
+    background:linear-gradient(155deg, rgba(20,184,196,0.09) 0%, rgba(255,255,255,0.92) 55%);
+    border-color:rgba(10,126,138,0.26);
+  }
+  html[data-theme="light"] .btn-cta,
+  html[data-theme="light"] .btn-sm{
+    box-shadow:0 10px 22px -10px rgba(10,126,138,0.55);
+  }
+  html[data-theme="light"] .bot-card{
+    background:rgba(255,255,255,0.92);
+  }
+  html[data-theme="light"] .bot-card .chat{
+    background:#F1F5FA;padding:12px;border-radius:14px;border:1px solid rgba(11,30,58,0.08);
+  }
+  html[data-theme="light"] .m.in{
+    background:#FFFFFF;border-color:rgba(11,30,58,0.10);box-shadow:0 2px 6px -2px rgba(11,30,58,0.08);
   }
   html[data-theme="light"] .sec-head h2,
   html[data-theme="light"] .sec-head p{
-    text-shadow:0 1px 14px rgba(235,242,250,0.9);
+    text-shadow:0 2px 18px rgba(255,255,255,0.96), 0 0 6px rgba(255,255,255,0.92);
+  }
+  html[data-theme="light"] .legal-offer{
+    color:#3A4B63;text-shadow:0 1px 10px rgba(255,255,255,0.9);
   }
 
   .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
@@ -1472,7 +1501,7 @@
       if (useNoTrans) document.documentElement.classList.add("no-trans");
       document.documentElement.setAttribute("data-theme", next);
       var metaTheme = $('meta[name="theme-color"]');
-      if (metaTheme) metaTheme.setAttribute("content", next === "light" ? "#DFE7F2" : "#08162B");
+      if (metaTheme) metaTheme.setAttribute("content", next === "light" ? "#F4F2EE" : "#08162B");
       var tb = $("#themeBtn");
       if (tb) tb.setAttribute("aria-pressed", next === "light" ? "true" : "false");
       if (useNoTrans){
