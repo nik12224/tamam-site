@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-3N+zOO8cgHJiAd0LyQtZUaf2sHVrP7yX1U1FubKesCg=' 'sha256-4jBJze1jD+DJJ3+ZFYhVA4c+Ec5PqjB8n9yu1sT8btc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; frame-src 'none'; connect-src 'self' https://tamam-site.tamam.workers.dev; object-src 'none'; base-uri 'none'; form-action 'self' https://wa.me https://api.whatsapp.com https://t.me; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-3N+zOO8cgHJiAd0LyQtZUaf2sHVrP7yX1U1FubKesCg=' 'sha256-10nIeZTB1E97oigoDhZn3BNN5VIyxTgmvA9nRYgxr0w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; frame-src 'none'; connect-src 'self' https://tamam-site.tamam.workers.dev; object-src 'none'; base-uri 'none'; form-action 'self' https://wa.me https://api.whatsapp.com https://t.me; frame-ancestors 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
