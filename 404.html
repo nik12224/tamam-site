@@ -1,6 +1,29 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
 <title>Страница не найдена · Tamam</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B1E3A;color:#fff;font:16px/1.5 system-ui,-apple-system,sans-serif;text-align:center;padding:24px}
-b{display:block;font-size:56px;color:#14B8C4;line-height:1}a{color:#14B8C4}</style></head>
-<body><div><b>404</b><p>Такой страницы нет. Проверьте ссылку или напишите автору.</p></div></body></html>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#08162B;color:#F1F6FC;font:16px/1.55 system-ui,-apple-system,sans-serif;text-align:center;padding:24px}
+  .box{max-width:440px;background:#0F2444;border:1px solid rgba(241,246,252,0.14);border-radius:20px;padding:32px}
+  b{display:block;font-size:56px;color:#3FDDE8;line-height:1;margin-bottom:10px}
+  p{color:#A7B8CE;margin-bottom:22px}
+  .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  a{min-height:44px;padding:0 18px;border-radius:10px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
+  .main{background:#3FDDE8;color:#04222A}
+  .sec{border:1px solid rgba(241,246,252,0.22);color:#F1F6FC}
+</style>
+</head>
+<body>
+<div class="box">
+  <b>404</b>
+  <p>Такой страницы нет. Проверьте адрес или вернитесь на главную страницу Tamam.</p>
+  <div class="acts">
+    <a class="main" href="/">На главную</a>
+    <a class="sec" href="https://t.me/kerimov_zs" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+  </div>
+</div>
+</body>
+</html>

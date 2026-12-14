@@ -1,0 +1,7 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-3N+zOO8cgHJiAd0LyQtZUaf2sHVrP7yX1U1FubKesCg=' 'sha256-hzKpudChBmsPR8iWQT8RClKIbFdsYZ5J6z5vseu9zDk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; frame-src 'none'; connect-src 'self' https://tamam-site.tamam.workers.dev; object-src 'none'; base-uri 'none'; form-action 'self' https://wa.me https://api.whatsapp.com https://t.me; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains

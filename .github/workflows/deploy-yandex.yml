@@ -39,6 +39,7 @@ jobs:
           aws s3 sync . "s3://${BUCKET}/${PREFIX}" \
             --endpoint-url "$ENDPOINT" --delete \
             --exclude ".git/*" --exclude ".github/*" --exclude "*.md" \
+            --exclude "worker.js" --exclude "wrangler.jsonc" --exclude ".assetsignore" \
             --cache-control "public, max-age=60" $EXTRA
 
       - name: Адрес
